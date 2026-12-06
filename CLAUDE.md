@@ -1,0 +1,139 @@
+# CLAUDE.md — henilkumar.com portfolio
+
+## How we work (read first)
+
+- **Claude may only create/edit this `CLAUDE.md` file.** Every other file is written by hand by the owner.
+- Claude's job: explain, plan, and provide code snippets with the exact file path they belong in. Keep snippets small and focused on one step; say *why* when a choice isn't obvious.
+- Before suggesting code, check it fits the decisions below. If a decision needs to change, propose updating this file first — avoid churn in the codebase.
+- Owner knows TypeScript and React. Prefer TypeScript everywhere; use React only where interactivity is needed (islands).
+
+## Decisions (locked)
+
+| Area | Choice |
+|---|---|
+| Framework | **Astro** (latest stable), TypeScript `strict` |
+| Interactivity | React islands via `@astrojs/react` — only for interactive bits (contact form, later theme toggle). Everything else is `.astro` |
+| Styling | **Plain CSS + CSS custom properties** (no Tailwind). Tokens in `src/styles/tokens.css` |
+| Content | Astro **content collections**: `blog` (MDX) and `projects` (Markdown) |
+| Blog | `@astrojs/mdx`, `@astrojs/rss`, `@astrojs/sitemap` |
+| Fonts | Self-hosted via Fontsource: **Figtree** (UI/body), **JetBrains Mono** (labels, tags, code) |
+| Icons | **Phosphor** via `astro-icon` + `@iconify-json/ph` (React islands may use `@phosphor-icons/react`) |
+| Contact form | Web3Forms (no backend), React island |
+| Blog comments | **Giscus** (GitHub Discussions) via `src/components/Comments.astro` in `BlogPostLayout`. Site stays fully static |
+| Hosting | Cloudflare Pages (or Vercel), auto-deploy from GitHub |
+| Domain | `henilkumar.com` (Namecheap) → DNS pointed at host |
+| Package manager | npm |
+| Repo | **Public** GitHub repo (required by Giscus; also visible to recruiters). Never commit secrets — use `.env` (gitignored) and host env vars |
+
+## Scope
+
+**v1 (now)**
+- Single-page home (`/`) with sections in order: **Hero → About → Projects → Experience → Skills → Contact**, plus header nav (anchor links) and footer.
+- **Resume download**: `public/resume.pdf`, linked from Hero and header.
+- **Projects**: 2 featured projects (large cards) + 5–6 coursework projects (compact, syllabus-style list). Driven by the `projects` collection.
+- **Blog**: `/blog` (list) and `/blog/[slug]` (post) + `/rss.xml`. Home stays one page; the blog is the only multi-page part.
+- SEO basics: `<title>`, meta description, Open Graph image, sitemap, `404` page.
+
+**Later (do not build yet, but don't block them)**
+- Dark mode (v2) — that's why all colors go through semantic tokens.
+- Testimonials section — data in `src/data/testimonials.ts`, section slots between Experience and Skills.
+- Project detail pages `/projects/[slug]` — collection already supports it.
+- Self-hosted comments to replace Giscus: **Neon Postgres + Drizzle ORM**, Astro server endpoints (Cloudflare adapter, hybrid rendering), **Cloudflare Turnstile** for spam, moderation queue. Must be a drop-in swap of `Comments.astro` with the same props (`slug`, `title`) — nothing else in the blog should change. Plan a one-time import of existing Giscus comments from GitHub Discussions.
+
+## Design language (inspired by Codecademy's style — not a copy of its brand)
+
+- Bold, high-contrast, slightly "brutalist": square-ish corners, solid borders, **hard offset shadows** that shift on hover.
+- Dark navy text on cream/white sections, one loud accent (yellow) and one secondary (purple).
+- Mono, uppercase, small labels for metadata ("PROJECT · TYPESCRIPT · 2025"), like course stat chips.
+- Generous whitespace, big headline in Hero, alternating section backgrounds (white / cream).
+
+### Tokens (`src/styles/tokens.css`)
+
+Use semantic names only in components (never raw hex) so dark mode is a token swap later.
+
+```css
+:root {
+  /* palette (raw) */
+  --navy-900: #10162f;
+  --cream-100: #fff0e5;
+  --white: #ffffff;
+  --yellow-400: #ffd300;
+  --purple-600: #3a10e5;
+  --gray-600: #5d6170;
+
+  /* semantic */
+  --color-bg: var(--white);
+  --color-bg-alt: var(--cream-100);
+  --color-text: var(--navy-900);
+  --color-text-muted: var(--gray-600);
+  --color-border: var(--navy-900);
+  --color-accent: var(--yellow-400);
+  --color-accent-2: var(--purple-600);
+  --color-on-accent: var(--navy-900);
+
+  /* type */
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  /* shape */
+  --radius: 2px;
+  --border: 2px solid var(--color-border);
+  --shadow-hard: 4px 4px 0 var(--color-border);
+  --shadow-hard-hover: 6px 6px 0 var(--color-border);
+
+  /* layout */
+  --container: 1120px;
+  --space-section: clamp(4rem, 8vw, 7rem);
+}
+```
+
+## Folder structure
+
+```
+src/
+  components/
+    ui/            Button.astro, Card.astro, Tag.astro, SectionHeading.astro
+    sections/      Hero, About, Projects, Experience, Skills, Contact (.astro)
+    islands/       ContactForm.tsx   (React, client:visible)
+    Header.astro, Footer.astro, ProjectCard.astro, CourseworkItem.astro
+    Comments.astro   # Giscus now; Postgres-backed later (same props)
+  content/
+    blog/          *.mdx
+    projects/      *.md
+  content.config.ts   # collection schemas (zod)
+  data/          site.ts (name, links, socials), experience.ts, skills.ts
+  layouts/       BaseLayout.astro, BlogPostLayout.astro
+  pages/         index.astro, blog/index.astro, blog/[...slug].astro, rss.xml.ts, 404.astro
+  styles/        tokens.css, global.css
+public/          resume.pdf, favicon.svg, og.png, images/
+```
+
+### Collection schemas (intended)
+
+- `projects`: `title`, `summary`, `kind: "featured" | "coursework"`, `tech: string[]`, `repo?`, `demo?`, `image?`, `order: number`, `year`.
+- `blog`: `title`, `description`, `pubDate`, `updatedDate?`, `tags: string[]`, `draft: boolean` (drafts excluded in production), `heroImage?`.
+
+## Conventions
+
+- Components: PascalCase files; props typed with an `interface Props`.
+- Section components own their `<section id="...">` (ids: `about`, `projects`, `experience`, `skills`, `contact`) for header anchor links.
+- Component-scoped `<style>` in `.astro` files; global resets/typography only in `global.css`.
+- Accessibility: visible focus styles, `alt` on all images, color contrast ≥ 4.5:1, respect `prefers-reduced-motion` for hover shifts.
+- Images via `astro:assets` `<Image />`.
+
+## Commands
+
+- `npm run dev` — local dev server
+- `npm run build` — production build to `dist/`
+- `npm run preview` — preview the build
+
+## Build roadmap
+
+1. Scaffold Astro (TS strict), add integrations (react, mdx, sitemap), fonts, icons.
+2. Tokens + global CSS + BaseLayout + Header/Footer.
+3. Hero (with resume button) → About.
+4. Projects collection + featured cards + coursework list.
+5. Experience → Skills → Contact (React island + Web3Forms).
+6. Blog collection, list page, post layout, RSS, Giscus comments (needs public GitHub repo with Discussions enabled + Giscus app installed).
+7. SEO/OG, 404, Lighthouse pass.
+8. Deploy to Cloudflare Pages, connect `henilkumar.com` from Namecheap.
