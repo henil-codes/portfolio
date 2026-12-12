@@ -1,6 +1,6 @@
 # henilkumar.com
 
-Personal portfolio and blog of Henil Kumar — built with [Astro](https://astro.build), TypeScript and plain CSS.
+Personal portfolio and blog of Henilkumar Patel — built with [Astro](https://astro.build), TypeScript and plain CSS.
 
 🌐 **Live:** https://henilkumar.com
 
@@ -44,7 +44,7 @@ src/
   components/      UI primitives, page sections, React islands, Header/Footer
   content/
     blog/          blog posts (.mdx)
-    projects/      featured + coursework projects (.md)
+    projects/      featured + more projects (.md)
   data/            site config (name, nav, socials), experience, skills
   layouts/         BaseLayout, BlogPostLayout
   pages/           routes: /, /blog, /blog/[slug], /rss.xml, 404
@@ -75,7 +75,7 @@ Frontmatter is validated at build time; a missing or invalid field fails the bui
 
 ## Adding a project
 
-Create `src/content/projects/<slug>.md` with `kind: featured` (large card) or `kind: coursework` (compact list) and an `order` number for sorting.
+Create `src/content/projects/<slug>.md` with `kind: featured` (large card) or `kind: more` (compact row), an `order` number for sorting, a one-line `pitch`, `tech` tags and 1–4 `highlights`. Add `team: { size, role }` for team projects. The schema in `src/content.config.ts` validates every field at build time.
 
 ## Updating site info
 

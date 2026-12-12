@@ -1,0 +1,94 @@
+---
+import { Icon } from "astro-icon/components";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+const facts = [
+  {
+    icon: "ph:graduation-cap",
+    label: "Education",
+    value: "Post-graduate, Lambton College",
+  },
+  { icon: "ph:map-pin", label: "Based in", value: "Mississauga, CA" },
+  {
+    icon: "ph:book-open",
+    label: "Currently learning",
+    value: "Astro, PostgreSQL",
+  },
+  {
+    icon: "ph:coffee",
+    label: "Outside code",
+    value: "reading, travel, workout",
+  },
+];
+---
+
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="container">
+    <SectionHeading
+      id="about-title"
+      eyebrow="01 · About"
+      title="A little about me"
+    />
+
+    <div class="about__grid">
+      <div class="about__text">
+        <p>TODO: Who you are and what got you into software.</p>
+        <p>
+          TODO: What you're focused on right now — tech, problems, projects.
+        </p>
+        <p>TODO: What you're looking for — roles, teams, collaborations.</p>
+      </div>
+
+      <dl class="facts">
+        {facts.map((f) => (
+          <div class="facts__row">
+            <dt class="label">
+              <Icon name={f.icon} size={20} aria-hidden />
+              {f.label}
+            </dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+  @media (min-width: 860px) {
+    .about-grid {
+      grid-template-columns: 1.4fr 1fr;
+    }
+  }
+  .about_text {
+    font-size: 1.125rem;
+    max-width: 62ch;
+  }
+
+  .facts {
+    margin: 0;
+    background: var(--color-bg);
+    border: var(--border);
+    box-shadow: var(--shadow-hard);
+  }
+  .facts__row {
+    padding: 1rem 1.25rem;
+    border-bottom: var(--border);
+  }
+  .facts__row:last-child {
+    border-bottom: none;
+  }
+
+  .facts dt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text-muted);
+    margin-bottom: 700;
+  }
+</style>

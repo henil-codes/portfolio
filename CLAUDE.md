@@ -7,6 +7,16 @@
 - Claude's job: explain, plan, and provide code snippets with the exact file path they belong in. Keep snippets small and focused on one step; say *why* when a choice isn't obvious.
 - Before suggesting code, check it fits the decisions below. If a decision needs to change, propose updating this file first — avoid churn in the codebase.
 - Owner knows TypeScript and React. Prefer TypeScript everywhere; use React only where interactivity is needed (islands).
+- The tech recommendation in `CLAUDE.local.md` §7 (React Router 7 + Tailwind + Vercel) is **superseded** by the Decisions table below — owner chose to keep Astro.
+- **Content source of truth: `CLAUDE.local.md`** (gitignored — personal details, project facts, real metrics, wording rules). Read it before writing any copy. Never copy its private notes into committed files.
+
+## Content rules (public summary — details in `CLAUDE.local.md`)
+
+- Never invent projects, metrics, employers, skills, testimonials, client logos or years of experience. If it isn't in `CLAUDE.local.md`, ask.
+- No phone number or home address on the site. Contact = email, LinkedIn, GitHub.
+- Skills are grouped lists — no percentage bars or star ratings.
+- Team projects are labelled as team projects with the owner's actual contributions.
+- Honest design: no dark patterns, no fake reviews, real numbers only.
 
 ## Decisions (locked)
 
@@ -29,11 +39,12 @@
 ## Scope
 
 **v1 (now)**
-- Single-page home (`/`) with sections in order: **Hero → About → Projects → Experience → Skills → Contact**, plus header nav (anchor links) and footer.
+- Single-page home (`/`) with sections in order: **Hero → Projects → Experience → Skills → About → Contact** (projects first for recruiters; About includes the McKesson automation story), plus header nav (anchor links) and footer.
 - **Resume download**: `public/resume.pdf`, linked from Hero and header.
-- **Projects**: 2 featured projects (large cards) + 5–6 coursework projects (compact, syllabus-style list). Driven by the `projects` collection.
+- **Projects**: 2 featured projects (large cards: Travel Bookings, Wreckfield) + a "More projects" list (team/college projects, compact cards). Driven by the `projects` collection. Final list pending owner's confirmation.
 - **Blog**: `/blog` (list) and `/blog/[slug]` (post) + `/rss.xml`. Home stays one page; the blog is the only multi-page part.
-- SEO basics: `<title>`, meta description, Open Graph image, sitemap, `404` page.
+- SEO basics: `<title>`, meta description, Open Graph image, sitemap, JSON-LD `Person` schema, `404` page.
+- Targets: Lighthouse 90+, mobile-first, WebP/lazy images, no heavy animation libraries.
 
 **Later (do not build yet, but don't block them)**
 - Dark mode (v2) — that's why all colors go through semantic tokens.
@@ -100,7 +111,7 @@ src/
     ui/            Button.astro, Card.astro, Tag.astro, SectionHeading.astro
     sections/      Hero, About, Projects, Experience, Skills, Contact (.astro)
     islands/       ContactForm.tsx   (React, client:visible)
-    Header.astro, Footer.astro, ProjectCard.astro, CourseworkItem.astro
+    Header.astro, Footer.astro, ProjectCard.astro (featured), ProjectRow.astro (more projects)
     Comments.astro   # Giscus now; Postgres-backed later (same props)
   content/
     blog/          *.mdx
@@ -115,13 +126,13 @@ public/          resume.pdf, favicon.svg, og.png, images/
 
 ### Collection schemas (intended)
 
-- `projects`: `title`, `summary`, `kind: "featured" | "coursework"`, `tech: string[]`, `repo?`, `demo?`, `image?`, `order: number`, `year`.
+- `projects`: `title`, `pitch` (one line), `kind: "featured" | "more"`, `order`, `year?`, `tech: string[]`, `highlights: string[]` (1–4), `repo?`, `live?`, `liveLabel` (default "Live"), `image?` + `imageAlt` (required with image), `team?: { size, role }`, `note?`. Markdown body reserved for future case-study pages.
 - `blog`: `title`, `description`, `pubDate`, `updatedDate?`, `tags: string[]`, `draft: boolean` (drafts excluded in production), `heroImage?`.
 
 ## Conventions
 
 - Components: PascalCase files; props typed with an `interface Props`.
-- Section components own their `<section id="...">` (ids: `about`, `projects`, `experience`, `skills`, `contact`) for header anchor links.
+- Section components own their `<section id="...">` (ids: `projects`, `experience`, `skills`, `about`, `contact`) for header anchor links.
 - Component-scoped `<style>` in `.astro` files; global resets/typography only in `global.css`.
 - Accessibility: visible focus styles, `alt` on all images, color contrast ≥ 4.5:1, respect `prefers-reduced-motion` for hover shifts.
 - Images via `astro:assets` `<Image />`.
@@ -136,7 +147,7 @@ public/          resume.pdf, favicon.svg, og.png, images/
 
 ## Build roadmap
 
-Progress: step 1 ✅ · step 2 in progress
+Progress: steps 1–3 ✅ · step 4 in progress
 
 1. Scaffold Astro (TS strict), add integrations (react, mdx, sitemap), fonts, icons.
 2. Tokens + global CSS + BaseLayout + Header/Footer.
@@ -146,3 +157,4 @@ Progress: step 1 ✅ · step 2 in progress
 6. Blog collection, list page, post layout, RSS, Giscus comments (needs public GitHub repo with Discussions enabled + Giscus app installed).
 7. SEO/OG, 404, Lighthouse pass.
 8. Deploy to Cloudflare Pages, connect `henilkumar.com` from Namecheap.
+
