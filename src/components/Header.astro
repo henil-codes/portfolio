@@ -1,0 +1,101 @@
+---
+import { Icon } from "astro-icon/components";
+import Button from "./ui/Button.astro";
+import { SITE, NAV } from "../data/site";
+---
+
+<header class="header">
+  <div class="container header__inner">
+    <a href="/" class="logo" aria-label={`${SITE.name} - home`}>
+      <span class="logo__mark">{SITE.initials}</span>
+      <span class="logo__name">{SITE.name}</span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <ul>
+        {NAV.map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <Button href={SITE.resume} size="sm" download>
+      <Icon name="ph:download-simple-bold" size={18} aria-hidden="true" />
+      Resume
+    </Button>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-bg);
+    border-bottom: var(--border);
+  }
+  .header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    min-height: var(--header-h);
+    padding-block: 0.75rem;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .logo__mark {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-family: var(--font-mono);
+    background: var(--color-accent);
+    border: var(--border);
+    box-shadow: 2px 2px 0 var(--color-border);
+  }
+
+  .nav {
+    margin-left: auto;
+  }
+  .nav ul {
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nav a {
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--color-accent-2);
+  }
+
+  /* mobile: nav drops to its own scrollable row */
+  @media (max-width: 860px) {
+    .logo {
+      margin-right: auto;
+    }
+    .logo__name {
+      display: none;
+    }
+    .nav {
+      order: 3;
+      width: 100%;
+      margin-left: 0;
+      overflow-x: auto;
+    }
+  }
+</style>

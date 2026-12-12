@@ -1,46 +1,86 @@
-# Astro Starter Kit: Basics
+# henilkumar.com
 
-```sh
-npm create astro@latest -- --template basics
+Personal portfolio and blog of Henil Kumar — built with [Astro](https://astro.build), TypeScript and plain CSS.
+
+🌐 **Live:** https://henilkumar.com
+
+## Stack
+
+| | |
+|---|---|
+| Framework | Astro 7 (static output), TypeScript strict |
+| Interactivity | React islands (contact form) |
+| Styling | Plain CSS + custom properties (`src/styles/tokens.css`) |
+| Content | Astro content collections — blog (MDX), projects (Markdown) |
+| Fonts | Figtree, JetBrains Mono (self-hosted via Fontsource) |
+| Icons | Phosphor via `astro-icon` |
+| Comments | Giscus (GitHub Discussions) |
+| Hosting | Cloudflare Pages |
+
+## Getting started
+
+Requires **Node 22+**.
+
+```bash
+git clone git@github.com:henil-codes/portfolio.git
+cd portfolio
+npm install
+npm run dev        # http://localhost:4321
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Scripts
 
-## 🚀 Project Structure
+| Command | Action |
+|---|---|
+| `npm run dev` | Start the dev server at `localhost:4321` |
+| `npm run build` | Build the production site to `./dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npx astro check` | Type-check `.astro` and `.ts` files |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Project structure
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+src/
+  components/      UI primitives, page sections, React islands, Header/Footer
+  content/
+    blog/          blog posts (.mdx)
+    projects/      featured + coursework projects (.md)
+  data/            site config (name, nav, socials), experience, skills
+  layouts/         BaseLayout, BlogPostLayout
+  pages/           routes: /, /blog, /blog/[slug], /rss.xml, 404
+  styles/          tokens.css (design tokens), global.css
+public/            resume.pdf, favicon, OG image, static images
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Writing a blog post
 
-## 🧞 Commands
+1. Create `src/content/blog/<slug>.mdx`:
 
-All commands are run from the root of the project, from a terminal:
+   ```mdx
+   ---
+   title: "Post title"
+   description: "One-line summary for the list page and SEO"
+   pubDate: 2026-12-10
+   tags: ["astro"]
+   draft: true
+   ---
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+   Write in Markdown. MDX components work too.
+   ```
 
-## 👀 Want to learn more?
+2. Preview with `npm run dev` at `/blog/<slug>`.
+3. Set `draft: false`, commit and push — the site redeploys automatically.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Frontmatter is validated at build time; a missing or invalid field fails the build.
+
+## Adding a project
+
+Create `src/content/projects/<slug>.md` with `kind: featured` (large card) or `kind: coursework` (compact list) and an `order` number for sorting.
+
+## Updating site info
+
+Name, navigation, social links and the resume path live in `src/data/site.ts`. To update the resume, replace `public/resume.pdf`.
+
+## Deployment
+
+Pushing to `main` triggers a Cloudflare Pages build (`npm run build`, output `dist/`). The custom domain `henilkumar.com` is registered at Namecheap and pointed at Cloudflare Pages.

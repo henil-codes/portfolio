@@ -1,11 +1,19 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const sections = ["about", "projects", "experience", "skills", "contact"];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout>
+  {sections.map((id, i) => (
+    <section id={id} class:list={["section", { "section--alt": i % 2 === 1 }]}>
+      <div class="container">
+        <p class="label">
+          0{i + 1} · {id}
+        </p>
+        <h2 style="text-transform: capitalize;">{id}</h2>
+        <p>Placeholder - coming in steps 3-5.</p>
+      </div>
+    </section>
+  ))}
+</BaseLayout>

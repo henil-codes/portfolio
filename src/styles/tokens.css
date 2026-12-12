@@ -1,0 +1,39 @@
+:root {
+  /* palette (raw) - only referenced below, never in components */
+  --navy-900: #10162f;
+  --cream-100: #fff0e5;
+  --yellow-400: #ffd300;
+  --white: #ffffff;
+  --purple-600: #3a10e5;
+  --gray-600: #5d6170;
+
+  /* sementic */
+  --color-bg: var(--white);
+  --color-bg-alt: var(--cream-100);
+  --color-text: var(--navy-900);
+  --color-text-muted: var(--gray-600);
+  --color-border: var(--navy-900);
+  --color-accent: var(--yellow-400);
+  --color-accent-2: var(--purple-600);
+  --color-on-accent: var(--navy-900);
+  --color-inverse-bg: var(--navy-900);
+  --color-inverse-text: var(--cream-100);
+
+  /* type */
+  --font-sans: "Figtree variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  /* shape */
+  --radius: 2px;
+  --border: 2px solid var(--color-border);
+  --shadow-hard: 4px 4px 0 var(--color-border);
+  --shadow-hard-hover: 6px 6px 0 var(--color-border);
+  --transition: 120ms ease-out;
+
+  /* layout */
+  --container: 1120px;
+  --shape-section: clamp(4rem, 8vw, 7rem);
+  --header-h: 4.5rem;
+}
+
+

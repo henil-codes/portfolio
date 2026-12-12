@@ -2,7 +2,8 @@
 
 ## How we work (read first)
 
-- **Claude may only create/edit this `CLAUDE.md` file.** Every other file is written by hand by the owner.
+- **Claude may only create/edit `CLAUDE.md` and `README.md`.** Every other file is written by hand by the owner.
+- Keep `README.md` in sync when stack, scripts, structure or content workflow change.
 - Claude's job: explain, plan, and provide code snippets with the exact file path they belong in. Keep snippets small and focused on one step; say *why* when a choice isn't obvious.
 - Before suggesting code, check it fits the decisions below. If a decision needs to change, propose updating this file first — avoid churn in the codebase.
 - Owner knows TypeScript and React. Prefer TypeScript everywhere; use React only where interactivity is needed (islands).
@@ -11,7 +12,7 @@
 
 | Area | Choice |
 |---|---|
-| Framework | **Astro** (latest stable), TypeScript `strict` |
+| Framework | **Astro 7**, TypeScript `strict`, Node ≥ 22. `AGENTS.md` (Astro-generated) has dev-server + docs notes |
 | Interactivity | React islands via `@astrojs/react` — only for interactive bits (contact form, later theme toggle). Everything else is `.astro` |
 | Styling | **Plain CSS + CSS custom properties** (no Tailwind). Tokens in `src/styles/tokens.css` |
 | Content | Astro **content collections**: `blog` (MDX) and `projects` (Markdown) |
@@ -70,6 +71,8 @@ Use semantic names only in components (never raw hex) so dark mode is a token sw
   --color-accent: var(--yellow-400);
   --color-accent-2: var(--purple-600);
   --color-on-accent: var(--navy-900);
+  --color-inverse-bg: var(--navy-900);   /* footer, dark bands */
+  --color-inverse-text: var(--cream-100);
 
   /* type */
   --font-sans: "Figtree Variable", system-ui, sans-serif;
@@ -80,10 +83,12 @@ Use semantic names only in components (never raw hex) so dark mode is a token sw
   --border: 2px solid var(--color-border);
   --shadow-hard: 4px 4px 0 var(--color-border);
   --shadow-hard-hover: 6px 6px 0 var(--color-border);
+  --transition: 120ms ease-out;
 
   /* layout */
   --container: 1120px;
   --space-section: clamp(4rem, 8vw, 7rem);
+  --header-h: 4.5rem;
 }
 ```
 
@@ -120,6 +125,8 @@ public/          resume.pdf, favicon.svg, og.png, images/
 - Component-scoped `<style>` in `.astro` files; global resets/typography only in `global.css`.
 - Accessibility: visible focus styles, `alt` on all images, color contrast ≥ 4.5:1, respect `prefers-reduced-motion` for hover shifts.
 - Images via `astro:assets` `<Image />`.
+- All site-wide text/links (name, nav, socials, resume path) live in `src/data/site.ts` — never hard-code them in components.
+- Header nav uses `/#id` (not `#id`) so links work from blog pages too.
 
 ## Commands
 
@@ -128,6 +135,8 @@ public/          resume.pdf, favicon.svg, og.png, images/
 - `npm run preview` — preview the build
 
 ## Build roadmap
+
+Progress: step 1 ✅ · step 2 in progress
 
 1. Scaffold Astro (TS strict), add integrations (react, mdx, sitemap), fonts, icons.
 2. Tokens + global CSS + BaseLayout + Header/Footer.
