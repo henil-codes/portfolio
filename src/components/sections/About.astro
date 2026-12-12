@@ -6,37 +6,56 @@ const facts = [
   {
     icon: "ph:graduation-cap",
     label: "Education",
-    value: "Post-graduate, Lambton College",
+    value:
+      "PG Diploma, Full Stack Software Development — Lambton College (2025)",
   },
-  { icon: "ph:map-pin", label: "Based in", value: "Mississauga, CA" },
+  {
+    icon: "ph:graduation-cap",
+    label: "Degree",
+    value: "B.Tech, Information Technology — Parul University (2023)",
+  },
+  {
+    icon: "ph:map-pin",
+    label: "Based in",
+    value: "Brampton, ON · open to GTA roles",
+  },
   {
     icon: "ph:book-open",
     label: "Currently learning",
-    value: "Astro, PostgreSQL",
-  },
-  {
-    icon: "ph:coffee",
-    label: "Outside code",
-    value: "reading, travel, workout",
+    value: "Next.js, React Native",
   },
 ];
 ---
 
-<section id="about" class="section" aria-labelledby="about-title">
+<section id="about" class="section section--alt" aria-labelledby="about-title">
   <div class="container">
     <SectionHeading
       id="about-title"
-      eyebrow="01 · About"
+      eyebrow="04 · About"
       title="A little about me"
     />
 
     <div class="about__grid">
       <div class="about__text">
-        <p>TODO: Who you are and what got you into software.</p>
         <p>
-          TODO: What you're focused on right now — tech, problems, projects.
+          I'm a full-stack developer in Brampton, Ontario, working mostly in
+          TypeScript, React, Node.js and PostgreSQL. I like the hard parts of
+          backend work: concurrency, payments, and making things not break.
         </p>
-        <p>TODO: What you're looking for — roles, teams, collaborations.</p>
+        <p>
+          I use AI coding tools every day, but I treat their output as a draft.
+          I review, test, and understand every change before it ships.
+        </p>
+
+        <aside class="story">
+          <p class="label story__label">The story I tell about myself</p>
+          <p>
+            As an on-call porter at McKesson Canada, I watched my team lead
+            spend days building monthly staff schedules by hand. Nobody asked me
+            to, but I built three Microsoft 365 automation flows (Power Automate
+            + TypeScript Office Scripts) that cut that work to minutes.
+          </p>
+        </aside>
       </div>
 
       <dl class="facts">
@@ -90,5 +109,21 @@ const facts = [
     gap: 0.5rem;
     color: var(--color-text-muted);
     margin-bottom: 700;
+  }
+
+  .story {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--color-bg);
+    border: var(--border);
+    border-left: 8px solid var(--color-accent);
+  }
+
+  .story p:last-child {
+    margin: 0;
+  }
+  .story__label {
+    color: var(--color-accent-2);
+    margin-bottom: 0.5rem;
   }
 </style>

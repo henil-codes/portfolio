@@ -6,17 +6,17 @@ import Tag from "../ui/Tag.astro";
 import { SITE } from "../../data/site";
 
 const facts = [
-  { icon: "ph:map-pin-bold", text: "Brampton, CA" },
-  { icon: "ph:code-bold", text: "Typescript · React" },
-  { icon: "ph:briefcase-bold", text: "Open to Work" },
+  { icon: 'ph:map-pin-bold', text: 'Brampton, ON' },
+  { icon: 'ph:code-bold', text: 'TypeScript · React · Node.js' },
+  { icon: 'ph:briefcase-bold', text: 'Open to work' },
 ];
 
 const profile = `const henil = {
-    role = "Software Developer",
-    stack = ["Typescript", "React", "Node.js"],
-    learning = ["Astro", "PostgresSQL"],
-    openToWork = true,
-}`;
+  role: "Full-Stack Developer",
+  stack: ["TypeScript", "React", "Node.js", "PostgreSQL"],
+  learning: ["Next.js", "React Native"],
+  basedIn: "Brampton, ON",
+};`;
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -25,13 +25,12 @@ const profile = `const henil = {
       <p class="label hero__eyebrow">Software Developer</p>
 
       <h1 id="hero-title">
-        Hi, I'm Henil. I build <span class="highlight">fast, accessible</span>{" "}
-        web apps.
+        Hi, I'm Henil. I build and run <span class="highlight">real software</span>.
       </h1>
 
       <p class="hero__lead">
-        TODO: 1-2 sentences - what I do, what I care about, what I'm looking
-        for.
+          Full-stack developer. I built and run a live payments platform on my own, shipped a
+          daily multiplayer game on Reddit, and automated a team's scheduling from days to minutes.
       </p>
 
       <div class="hero__actions">

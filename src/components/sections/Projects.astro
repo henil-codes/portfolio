@@ -1,0 +1,65 @@
+---
+import { getCollection } from "astro:content";
+import SectionHeading from "../ui/SectionHeading.astro";
+import ProjectCard from "../ProjectCard.astro";
+import ProjectRow from "../ProjectRow.astro";
+
+const projects = (await getCollection("projects")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const featured = projects.filter((p) => p.data.kind === "featured");
+const more = projects.filter((p) => p.data.kind === "more");
+---
+
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <div class="container">
+    <SectionHeading
+      id="projects-title"
+      eyebrow="01 · Projects"
+      title="Things I've built"
+      intro="Two projects I built and run on my own, plus team projects where I made a real contribution."
+    />
+
+    <div class="featured">
+      {featured.map((p) => (
+        <ProjectCard project={p} />
+      ))}
+    </div>
+
+    {more.length > 0 && (
+      <div class="more">
+        <h3 class="label more__title">More projects</h3>
+        <div class="more__list">
+          {more.map((p, i) => (
+            <ProjectRow project={p} index={i} />
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .featured {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 960px) {
+    .feature {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .more {
+    margin-top: 4rem;
+  }
+  .more__title {
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+  }
+  .more__list {
+    background: var(--color-bg);
+    border: var(--border);
+    box-shadow: var(--shadow-hard);
+  }
+</style>

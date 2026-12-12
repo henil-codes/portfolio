@@ -2,7 +2,8 @@
 
 ## How we work (read first)
 
-- **Claude may only create/edit `CLAUDE.md` and `README.md`.** Every other file is written by hand by the owner.
+- **Claude may only create/edit `CLAUDE.md`, `README.md` and content files under `src/content/**`** (project `.md`, blog `.mdx`). Every other file — code, styles, config, `src/data/*.ts` — is written by hand by the owner.
+- Content files Claude writes must pass `npx astro check`. Blog posts Claude drafts always start as `draft: true`; the owner rewrites them in their own voice and publishes. Claude never commits or pushes.
 - Keep `README.md` in sync when stack, scripts, structure or content workflow change.
 - Claude's job: explain, plan, and provide code snippets with the exact file path they belong in. Keep snippets small and focused on one step; say *why* when a choice isn't obvious.
 - Before suggesting code, check it fits the decisions below. If a decision needs to change, propose updating this file first — avoid churn in the codebase.
@@ -29,7 +30,7 @@
 | Blog | `@astrojs/mdx`, `@astrojs/rss`, `@astrojs/sitemap` |
 | Fonts | Self-hosted via Fontsource: **Figtree** (UI/body), **JetBrains Mono** (labels, tags, code) |
 | Icons | **Phosphor** via `astro-icon` + `@iconify-json/ph` (React islands may use `@phosphor-icons/react`) |
-| Contact form | Web3Forms (no backend), React island |
+| Contact form | Web3Forms (no backend), React island `ContactForm.tsx` styled with a CSS module. Key in `PUBLIC_WEB3FORMS_KEY`, declared via `astro:env` schema (build fails if missing). Errors are always shown with an email fallback — never fail silently |
 | Blog comments | **Giscus** (GitHub Discussions) via `src/components/Comments.astro` in `BlogPostLayout`. Site stays fully static |
 | Hosting | Cloudflare Pages (or Vercel), auto-deploy from GitHub |
 | Domain | `henilkumar.com` (Namecheap) → DNS pointed at host |
@@ -72,6 +73,8 @@ Use semantic names only in components (never raw hex) so dark mode is a token sw
   --yellow-400: #ffd300;
   --purple-600: #3a10e5;
   --gray-600: #5d6170;
+  --red-700: #b3261e;
+  --green-700: #1b6b3a;
 
   /* semantic */
   --color-bg: var(--white);
@@ -84,6 +87,8 @@ Use semantic names only in components (never raw hex) so dark mode is a token sw
   --color-on-accent: var(--navy-900);
   --color-inverse-bg: var(--navy-900);   /* footer, dark bands */
   --color-inverse-text: var(--cream-100);
+  --color-danger: var(--red-700);        /* form errors */
+  --color-success: var(--green-700);     /* form success */
 
   /* type */
   --font-sans: "Figtree Variable", system-ui, sans-serif;
@@ -126,7 +131,7 @@ public/          resume.pdf, favicon.svg, og.png, images/
 
 ### Collection schemas (intended)
 
-- `projects`: `title`, `pitch` (one line), `kind: "featured" | "more"`, `order`, `year?`, `tech: string[]`, `highlights: string[]` (1–4), `repo?`, `live?`, `liveLabel` (default "Live"), `image?` + `imageAlt` (required with image), `team?: { size, role }`, `note?`. Markdown body reserved for future case-study pages.
+- `projects`: `title`, `pitch` (one line), `kind: "featured" | "more"`, `order`, `tech: string[]`, `highlights: string[]` (1–4), `repo?`, `live?`, `liveLabel` (default "Live"), `image?` + `imageAlt` (required with image), `team?: { size?, role }` (shows "Team of N" or just "Team project"), `note?`. Markdown body reserved for future case-study pages.
 - `blog`: `title`, `description`, `pubDate`, `updatedDate?`, `tags: string[]`, `draft: boolean` (drafts excluded in production), `heroImage?`.
 
 ## Conventions
@@ -147,7 +152,7 @@ public/          resume.pdf, favicon.svg, og.png, images/
 
 ## Build roadmap
 
-Progress: steps 1–3 ✅ · step 4 in progress
+Progress: steps 1–4 ✅ · step 5 in progress
 
 1. Scaffold Astro (TS strict), add integrations (react, mdx, sitemap), fonts, icons.
 2. Tokens + global CSS + BaseLayout + Header/Footer.

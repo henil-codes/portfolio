@@ -2,16 +2,17 @@ export const SITE = {
   name: "Henilkumar Patel",
   initials: "HP",
   title: "Henilkumar Patel - Software Developer",
-  description: "TODO: one-sentence summary",
+  description:
+    "Full-stack developer in Brampton, Ontario, building with TypeScript, React, Node.js, and PostgreSQL.",
   resume: "/resume.pdf",
   email: "hello@henilkumar.com",
 } as const;
 
 export const NAV = [
-  { label: "About", href: "/#about" },
   { label: "Projects", href: "/#projects" },
   { label: "Experience", href: "/#experience" },
   { label: "Skills", href: "/#skills" },
+  { label: "About", href: "/#about" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/#contact" },
 ] as const;
@@ -24,7 +25,7 @@ export const SOCIALS = [
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/TODO",
+    href: "https://www.linkedin.com/in/henilkumar-patel",
     icon: "ph:linkedin-logo",
   },
   { label: "Email", href: `mailto:${SITE.email}`, icon: "ph:envelope-simple" },

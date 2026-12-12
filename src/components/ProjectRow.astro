@@ -1,0 +1,127 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Icon } from "astro-icon/components";
+import Tag from "./ui/Tag.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+const { title, pitch, tech, repo, live, liveLabel, team } = project.data;
+const headingId = `project-${project.id}`;
+const teamLabel = team
+  ? team.size
+    ? `Team of ${team.size}`
+    : "Team project"
+  : null;
+---
+
+<article class="row" aria-labelledby={headingId}>
+  <span class="row__num" aria-hidden="true">
+    {String(index + 1).padStart(2, "0")}
+  </span>
+
+  <div class="row__main">
+    <h3 id={headingId}>{title}</h3>
+    {team && (
+      <p class="label row__team">
+        {teamLabel} · {team.role}
+      </p>
+    )}
+    <p class="row__pitch">{pitch}</p>
+    <ul class="row__tech" aria-label="Tech stack">
+      {tech.map((t) => (
+        <li>
+          <Tag>{t}</Tag>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="row__links">
+    {repo && (
+      <a
+        href={repo}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${title} source code`}
+      >
+        <Icon name="ph:github-logo-bold" size={22} aria-hidden="true" />
+      </a>
+    )}
+    {live && (
+      <a
+        href={live}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${title} — ${liveLabel}`}
+      >
+        <Icon name="ph:arrow-up-right-bold" size={22} aria-hidden="true" />
+      </a>
+    )}
+  </div>
+</article>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: 3rem 1fr auto;
+    gap: 1rem 1.25rem;
+    padding: 1.5rem;
+    border-bottom: var(--border);
+  }
+  .row:last-child {
+    border-bottom: none;
+  }
+  .row__num {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-accent-2);
+  }
+  .row__main > * {
+    margin: 0 0 0 0.5rem;
+  }
+  .row__main h3 {
+    font-size: 1.25rem;
+  }
+  .row__team {
+    color: var(--color-text-muted);
+  }
+
+  .row__tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .row__links {
+    display: flex;
+    gap: 0.5rem;
+    align-items: start;
+  }
+  .row_links a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: var(--border);
+    transition: background var(--transition);
+  }
+  .row__links a:hover {
+    background: var(--color-accent);
+  }
+
+  @media (max-width: 600px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+    .row__num {
+      font-size: 1rem;
+    }
+  }
+</style>

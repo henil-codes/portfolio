@@ -28,6 +28,16 @@ npm install
 npm run dev        # http://localhost:4321
 ```
 
+### Environment variables
+
+Copy the example below into a `.env` file in the project root (it's gitignored):
+
+```bash
+PUBLIC_WEB3FORMS_KEY=your-web3forms-access-key
+```
+
+Get a free key at [web3forms.com](https://web3forms.com). Contact form submissions are emailed to the address the key was created with. In production, set the same variable in the Cloudflare Pages project settings.
+
 ## Scripts
 
 | Command | Action |

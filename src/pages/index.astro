@@ -2,23 +2,35 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/sections/Hero.astro";
 import About from "../components/sections/About.astro";
-
-const placeholders = ["projects", "experience", "skills", "contact"];
+import Projects from "../components/sections/Projects.astro";
 ---
 
 <BaseLayout>
-	<Hero />
-	<About />
-	
-  {placeholders.map((id, i) => (
-    <section id={id} class:list={["section", { "section--alt": i % 2 === 0 }]}>
-      <div class="container">
-        <p class="label">
-          0{i + 2} · {id}
-        </p>
-        <h2 style="text-transform: capitalize;">{id}</h2>
-        <p>Placeholder - coming in steps 4-5.</p>
-      </div>
-    </section>
-  ))}
+  <Hero />
+  <Projects />
+
+  <section id="experience" class="section section-alt">
+    <div class="container">
+      <p class="label">02 · Experience</p>
+      <h2>Experience</h2>
+      <p>Coming in step 5.</p>
+    </div>
+  </section>
+  <section id="skills" class="section">
+    <div class="container">
+      <p class="label">03 · Skills</p>
+      <h2>Skills</h2>
+      <p>Coming in step 5.</p>
+    </div>
+  </section>
+
+  <About />
+
+  <section id="contact" class="section">
+    <div class="container">
+      <p class="label">05 · Contact</p>
+      <h2>Contact</h2>
+      <p>Coming in stap 5.</p>
+    </div>
+  </section>
 </BaseLayout>
