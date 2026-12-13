@@ -1,0 +1,84 @@
+---
+title: "The email that failed silently"
+description: "My booking confirmations were failing and my logs said nothing. The bug wasn't in my code's logic — it was in my assumption about how an SDK reports errors."
+pubDate: 2026-12-12
+tags: ["debugging", "node", "typescript", "email"]
+draft: true
+---
+
+{/*
+  DRAFT by Claude — rewrite this in your own voice before publishing.
+  Everything marked TODO needs your real details. The code samples are
+  illustrative: swap in your actual code from travel-bookings.
+  Facts used (from your notes): Resend returns { data, error } instead of
+  throwing; failures were silently swallowed; fix = check and log the error;
+  email is fire-and-forget off the checkout path.
+*/}
+
+I run a bus booking platform on my own. When someone books a seat, they get a confirmation email. For a while, some of them didn't — and nothing in my logs told me so.
+
+{/* TODO: How did you find out? A user report, a missing email in your own test booking, the Resend dashboard? One or two sentences. */}
+
+## The code looked safe
+
+My email call was wrapped in a `try/catch`, and the `catch` logged the error. That felt like enough:
+
+```ts
+try {
+  await resend.emails.send({ from, to, subject, html });
+} catch (err) {
+  log.error({ err }, 'booking confirmation email failed');
+}
+```
+
+There was just one problem: the `catch` block never ran.
+
+## The SDK doesn't throw
+
+Resend's SDK doesn't throw when a send fails. It **returns** the failure:
+
+```ts
+const { data, error } = await resend.emails.send({ from, to, subject, html });
+```
+
+If the send fails, `error` is set and `data` is `null` — and the promise still resolves. My `await` succeeded, my `try` block finished happily, and the error object went straight into the garbage collector.
+
+This is a perfectly reasonable API design. Errors-as-values make failures explicit, *if you read them*. I didn't, because I assumed every async function in Node reports failure by rejecting.
+
+## The fix
+
+Check the returned error, and log it with enough context to act on:
+
+```ts
+const { data, error } = await resend.emails.send({ from, to, subject, html });
+
+if (error) {
+  log.error({ error, bookingId }, 'booking confirmation email failed');
+  return;
+}
+
+log.info({ emailId: data?.id, bookingId }, 'booking confirmation email sent');
+```
+
+Logging the success path too means I can now answer "did this customer get their email?" from the logs alone.
+
+{/* TODO: Did you add anything else — a test, an alert, a retry? Mention it here, or delete this comment. */}
+
+## Why the email never blocks checkout
+
+One thing I got right from the start: sending email is **fire-and-forget**, off the checkout path. A payment that succeeded must never look like it failed just because an email provider had a bad minute.
+
+```ts
+// checkout handler: don't await the email
+void sendBookingConfirmation(booking);
+```
+
+Inside `sendBookingConfirmation`, failures are logged — never thrown. That's exactly why the bug was so quiet: the design was correct, but the one place that was supposed to notice failures wasn't looking.
+
+## What I took away
+
+- **Read the error contract of every SDK you call.** "Does this throw, or return an error?" is now a question I ask before I write the `try`.
+- **A `catch` block is not proof of error handling.** It only handles errors that are thrown.
+- **Log successes for anything a customer depends on.** Silence in the logs should mean "nothing happened", not "I don't know".
+
+{/* TODO: One closing line in your voice — e.g. how you check new SDKs now, or a link to the travel-bookings repo. */}

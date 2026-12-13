@@ -1,13 +1,21 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/sections/Hero.astro";
-import About from "../components/sections/About.astro";
 import Projects from "../components/sections/Projects.astro";
+import Experience from "../components/sections/Experience.astro";
+import Skills from "../components/sections/Skills.astro";
+import About from "../components/sections/About.astro";
+import Contact from "../components/sections/Contact.astro";
 ---
 
 <BaseLayout>
   <Hero />
   <Projects />
+  <Experience />
+  <Skills />
+  <About />
+  <Contact />
+</BaseLayout>
 
   <section id="experience" class="section section-alt">
     <div class="container">
@@ -33,4 +41,3 @@ import Projects from "../components/sections/Projects.astro";
       <p>Coming in stap 5.</p>
     </div>
   </section>
-</BaseLayout>

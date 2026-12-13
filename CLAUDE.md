@@ -31,9 +31,10 @@
 | Fonts | Self-hosted via Fontsource: **Figtree** (UI/body), **JetBrains Mono** (labels, tags, code) |
 | Icons | **Phosphor** via `astro-icon` + `@iconify-json/ph` (React islands may use `@phosphor-icons/react`) |
 | Contact form | Web3Forms (no backend), React island `ContactForm.tsx` styled with a CSS module. Key in `PUBLIC_WEB3FORMS_KEY`, declared via `astro:env` schema (build fails if missing). Errors are always shown with an email fallback — never fail silently |
-| Blog comments | **Giscus** (GitHub Discussions) via `src/components/Comments.astro` in `BlogPostLayout`. Site stays fully static |
-| Hosting | Cloudflare Pages (or Vercel), auto-deploy from GitHub |
-| Domain | `henilkumar.com` (Namecheap) → DNS pointed at host |
+| Blog comments | **Giscus** (GitHub Discussions, category "Blog comments", Announcement format) via `src/components/Comments.astro` in `BlogPostLayout`. Mapping = `specific` with `data-term={slug}` so threads are keyed by slug (stable for the future Postgres import). Site stays fully static |
+| Hosting | **Cloudflare Pages**, auto-deploy from GitHub (`npm run build` → `dist/`). `PUBLIC_WEB3FORMS_KEY` set in Pages env vars |
+| Domain & DNS | `henilkumar.com` registered at Namecheap. Plan (step 8): move nameservers to **Cloudflare** (apex domain on Pages needs a Cloudflare zone). Must recreate existing records there — `bus` CNAME → Vercel (travel-bookings) — and add `www` → redirect to apex |
+| Email | Public address `hello@henilkumar.com` (forwarding, receive-only; replies come from personal Gmail). Today: Namecheap forwarding (MX `eforward*.registrar-servers.com`). **Namecheap forwarding stops working once nameservers move to Cloudflare** → switch to **Cloudflare Email Routing** in the same sitting |
 | Package manager | npm |
 | Repo | **Public** GitHub repo (required by Giscus; also visible to recruiters). Never commit secrets — use `.env` (gitignored) and host env vars |
 
@@ -122,7 +123,8 @@ src/
     blog/          *.mdx
     projects/      *.md
   content.config.ts   # collection schemas (zod)
-  data/          site.ts (name, links, socials), experience.ts, skills.ts
+  data/          site.ts (name, links, socials, GISCUS config), experience.ts, skills.ts
+  lib/           blog.ts (getPublishedPosts, formatDate, readingTime)
   layouts/       BaseLayout.astro, BlogPostLayout.astro
   pages/         index.astro, blog/index.astro, blog/[...slug].astro, rss.xml.ts, 404.astro
   styles/        tokens.css, global.css
@@ -132,7 +134,7 @@ public/          resume.pdf, favicon.svg, og.png, images/
 ### Collection schemas (intended)
 
 - `projects`: `title`, `pitch` (one line), `kind: "featured" | "more"`, `order`, `tech: string[]`, `highlights: string[]` (1–4), `repo?`, `live?`, `liveLabel` (default "Live"), `image?` + `imageAlt` (required with image), `team?: { size?, role }` (shows "Team of N" or just "Team project"), `note?`. Markdown body reserved for future case-study pages.
-- `blog`: `title`, `description`, `pubDate`, `updatedDate?`, `tags: string[]`, `draft: boolean` (drafts excluded in production), `heroImage?`.
+- `blog`: `title`, `description` (≤200), `pubDate`, `updatedDate?`, `tags: string[]` (default []), `draft: boolean` (default false; drafts visible in dev, excluded from pages/RSS/sitemap in production via `getPublishedPosts()`), `heroImage?` + `heroImageAlt` (required with image). Files: `.md` or `.mdx`; slug = filename.
 
 ## Conventions
 
@@ -152,7 +154,7 @@ public/          resume.pdf, favicon.svg, og.png, images/
 
 ## Build roadmap
 
-Progress: steps 1–4 ✅ · step 5 in progress
+Progress: steps 1–4 ✅ · step 5 partly done (Contact.astro + index wiring pending) · step 6 in progress
 
 1. Scaffold Astro (TS strict), add integrations (react, mdx, sitemap), fonts, icons.
 2. Tokens + global CSS + BaseLayout + Header/Footer.

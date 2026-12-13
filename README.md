@@ -78,8 +78,10 @@ public/            resume.pdf, favicon, OG image, static images
    Write in Markdown. MDX components work too.
    ```
 
-2. Preview with `npm run dev` at `/blog/<slug>`.
+2. Preview with `npm run dev` at `/blog/<slug>`. Drafts show in dev (marked "Draft") but are excluded from the production build, RSS and sitemap.
 3. Set `draft: false`, commit and push — the site redeploys automatically.
+
+Optional frontmatter: `updatedDate`, `heroImage` (path to an image in `src/assets/`) with a required `heroImageAlt`. Comments are handled by Giscus (GitHub Discussions on this repo).
 
 Frontmatter is validated at build time; a missing or invalid field fails the build.
 
@@ -93,4 +95,4 @@ Name, navigation, social links and the resume path live in `src/data/site.ts`. T
 
 ## Deployment
 
-Pushing to `main` triggers a Cloudflare Pages build (`npm run build`, output `dist/`). The custom domain `henilkumar.com` is registered at Namecheap and pointed at Cloudflare Pages.
+Pushing to `main` triggers a Cloudflare Pages build (`npm run build`, output `dist/`). The custom domain `henilkumar.com` is registered at Namecheap with DNS on Cloudflare. `hello@henilkumar.com` uses Cloudflare Email Routing. Set `PUBLIC_WEB3FORMS_KEY` in the Pages project's environment variables.

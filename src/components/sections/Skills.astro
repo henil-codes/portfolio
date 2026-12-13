@@ -1,0 +1,79 @@
+---
+import { Icon } from "astro-icon/components";
+import SectionHeading from "../ui/SectionHeading.astro";
+import Tag from "../ui/Tag.astro";
+import { SKILL_GROUPS } from "../../data/skills";
+---
+
+<section id="skills" class="section" aria-labelledby="skills-title">
+  <div class="container">
+    <SectionHeading
+      id="skills-title"
+      eyebrow="03 · Skills"
+      title="What I work with"
+      intro="Grouped by area. Things I've only used in coursework, or am still learing, are labelled that way."
+    />
+
+    <div class="groups">
+      {SKILL_GROUPS.map((g) => (
+        <section class="group" aria-labelledby={`skills-${g.id}`}>
+          <h3 id={`skills-${g.id}`} class="group__title">
+            <Icon name={g.icon} size={22} aria-hidden="true" />
+            {g.title}
+          </h3>
+          <ul class="group__items">
+            {g.items.map((item) => (
+              <li>
+                <Tag>{item}</Tag>
+              </li>
+            ))}
+          </ul>
+          {g.extra && (
+            <p class="group__extra">
+              <span class="label">{g.extra.label}:</span>{" "}
+              {g.extra.items.join(", ")}
+            </p>
+          )}
+        </section>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: 1.5rem;
+  }
+  .group {
+    padding: 1.5rem;
+    background: var(--color-bg);
+    border: var(--border);
+    box-shadow: var(--shadow-hard);
+  }
+  .group-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.125rem;
+    padding-bottom: 0.75rem;
+    border-bottom: var(--border);
+  }
+  .group__title :global(svg) {
+    color: var(--color-accent-2);
+  }
+  .group__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .group__extra {
+    margin: 1rem 0 0;
+    font-size: 0.9375rem;
+    color: var(--color-text-muted);
+  }
+</style>

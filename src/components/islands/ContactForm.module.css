@@ -1,0 +1,85 @@
+.form {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.75rem;
+  background: var(--color-bg-alt);
+  border: var(--border);
+  box-shadow: var(--shadow-hard);
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.input {
+  font: inherit;
+  padding: 0.75rem 0.875rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: var(--border);
+  border-radius: var(--radius);
+}
+
+.input:focus-visible {
+  outline: 3px solid var(--color-accent-2);
+  outline-offset: 2px;
+}
+.textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+/* hidden to people, visible to bots */
+.honeypot {
+  position: absolute;
+  left: -9999px;
+}
+
+/* mirrors Button.astro - because astro components can't be used inside React */
+.submit {
+  justify-self: start;
+  padding: 0.75rem 1.25rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  cursor: pointer;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+.submit:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hard-hover);
+}
+.submit:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+.submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.status {
+  margin: 0;
+  font-weight: 600;
+}
+.success {
+  color: var(--color-success);
+}
+.error {
+  color: var(--color-danger);
+}

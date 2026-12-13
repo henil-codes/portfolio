@@ -1,0 +1,70 @@
+---
+import { Icon } from "astro-icon/components";
+import SectionHeading from "../ui/SectionHeading.astro";
+import ContactForm from "../islands/ContactForm";
+import { SITE, SOCIALS } from "../../data/site";
+---
+
+<section id="contact" class="section" aria-labelledby="contact-title">
+  <div class="container contact">
+    <div>
+      <SectionHeading
+        id="contact-title"
+        eyebrow="05 · Contact"
+        title="Let's talk"
+        intro="I'm looking for junior full-stack or backend roles in the GTA, and I'm open to relocating for the right one."
+      />
+      <ul class="links">
+        {SOCIALS.map((s) => (
+          <li>
+            <a
+              href={s.href}
+              target={s.href.startsWith("http") ? "_blank" : undefined}
+              rel={
+                s.href.startsWith("http") ? "noopener noreferrer" : undefined
+              }
+            >
+              <Icon name={s.icon} size={22} aria-hidden="true" />
+              <span>{s.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <ContactForm client:visible fallbackEmail={SITE.email} />
+  </div>
+</section>
+
+<style>
+  .contact {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+  @media (min-width: 860px) {
+    .contact {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .links {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .links a:hover span {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--color-accent-2);
+  }
+</style>
