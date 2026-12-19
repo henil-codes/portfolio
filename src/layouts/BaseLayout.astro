@@ -11,12 +11,14 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  type?: "website" | "article";
 }
 
 const {
   title,
   description = SITE.description,
   image = "/og.png",
+  type = "website",
 } = Astro.props;
 
 const pageTitle = title ? `${title} | ${SITE.name}` : SITE.title;
@@ -34,12 +36,19 @@ const ogImage = new URL(image, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${SITE.name} — Blog`}
+      href={new URL("rss.xml", Astro.site)}
+    />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:type" content={type} />
     <mata property="twitter:card" content="summary_large_image" />
 
     <meta name="generator" content={Astro.generator} />

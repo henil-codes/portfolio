@@ -68,6 +68,8 @@ pre {
   margin-inline: auto;
 }
 
+.container--narrow { --container: 720px}
+
 .section {
   padding-block: var(--space-section);
 }

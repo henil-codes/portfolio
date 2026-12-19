@@ -19,4 +19,7 @@ export default defineConfig({
     },
   },
   integrations: [react(), mdx(), sitemap(), icon()],
+  markdown: {
+    shikiConfig: { theme: "github-dark" },
+  },
 });

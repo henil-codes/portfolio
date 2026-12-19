@@ -1,0 +1,133 @@
+---
+import { Image } from 'astro:assets'
+import { Icon } from 'astro-icon/components'
+import BaseLayout  from './BaseLayout.astro';
+import Tag from '../components/ui/Tag.astro';
+import Comments from '../components/Comments.astro';
+import { formatDate, readingTime, type Post } from '../components/lib/blog';
+
+interface Props {
+    post: Post;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, tags, draft, heroImage, heroImageAlt } = post.data;
+---
+
+<BaseLayout title={title} description={description} type='article'>
+    <article>
+        <header class="post__header">
+            <div class="container container--norrow">
+                <a href="/blog" class="label back">
+                    <Icon name="ph:arrow-left-bold" size={14} aria-hidden="true">
+                        All posts
+                    </Icon>
+                </a>
+                {draft && <p class="label draft">Draft — not published</p>}
+                <h1>{title}</h1>
+                <p class="post__desc">{description}</p>
+                <p class="label post__meta">
+                    <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+                    {' · '}{readingTime(post.body)}
+                    {updatedDate && (
+                        <> · Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time></>
+                    )}
+                </p>
+                {tags.length > 0 && (
+                    <ul class="tags">{tags.map((t) => <li><Tag>{t}</Tag></li>)}</ul>
+                )}
+            </div>
+        </header>
+
+        <div class="container container--narrow">
+            {heroImage && (
+                <figure class="hero-figure">
+                    <Image src={heroImage} alt={heroImageAlt ?? ''} widths={[720, 1440]} sizes="(min-width: 760px) 720px, 100vw" />
+                </figure>
+            )}
+
+            <div class="prose">
+                <slot />
+            </div>
+
+            {!draft && <Comments slug={post.id} title={title} />}
+        </div>
+    </article>
+</BaseLayout>
+
+<style>
+    .post__header {
+        padding-block: 3rem;
+        margin-bottom: 3rem;
+        background: var(--color-bg-alt);
+        border-bottom: var(--border);
+    }
+    .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        margin-bottom: 1.5rem;
+        text-decoration: none;
+    }
+    .back:hover {
+        color: var(--color-accent-2);
+    }
+    .draft {
+        display: inline-block;
+        padding: 0.25rem 0.5rem;
+        background: var(--color-accent);
+        border: var(--border);
+    }
+    .post__header h1 {font-size: clamp(2rem, 5vw, 3.25rem)}
+    .post__desc { font-size: 1.25rem; color: var(--color-text-muted)};
+    .post__meta { color: var(--color-text-muted)}
+    .tags { 
+        display: flex; 
+        flex-wrap: wrap;
+        gap: 0.375rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .hero-figure { margin: 0 0 2.5rem};
+    .hero-figure :global(img) {width: 100%, border: var(--border)}
+
+    /** ---------- article typography ---------- */
+    .prose { font-size: 1.125rem; line-height: 1.75; padding-bottom: 2rem};
+    .prose :global(h2) {font-size: 1.75rem; margin: 2.5em 0 0.75rem;}
+    .prose :global(h3) {font-size: 1.375rem; margin: 2em 0 0.5em;}
+    .prose :global(p),
+    .prose :global(ul),
+    .prose :global(ol) {margin: 0 0 1.25em;}
+    .prose :global(li) { margin-bottom: 0.375em;}
+    .prose :global(li::marker) {color: var(--color-accent-2)}
+    .prose :global(a) {
+        text-decoration-thickness: 2px;
+        text-decoration-color: var(--color-accent-2);
+    }
+    .prose :global(:not(pre) > code) {
+        font-size: 0.875rem;
+        padding: 0.1em 0.35em;
+        background: var(--color-bg-alt);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+    }
+    .prose :global(pre) {
+        margin: 0 0 1.5em;
+        padding: 1.25rem;
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        overflow-x: auto;
+        border: var(--border);
+        box-shadow: var(--shadow-hard);
+        background: var(--color-inverse-bg) !important;
+    }
+    .prose :global(blockquote) {
+        margin: 0 0 1.25em;
+        padding: 0.75rem 1.25rem;
+        background: var(--color-bg-alt);
+        border-left: 6px solid var(--color-accent);
+    }
+    .prose :global(hr) {border: none; border-top: var(--border); margin: 3em 0;}
+</style>

@@ -30,3 +30,10 @@ export const SOCIALS = [
   },
   { label: "Email", href: `mailto:${SITE.email}`, icon: "ph:envelope-simple" },
 ] as const;
+
+export const GISCUS = {
+  repo: "henil-codes/portfolio",
+  repoId: "R_kgDOWJc1NQ",
+  category: "Blog comments",
+  categoryId: "DIC_kwDOWJc1Nc4DN4Sd",
+} as const;

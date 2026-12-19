@@ -33,4 +33,24 @@ const projects = defineCollection({
       }),
 });
 
-export const collections = { projects };
+const blog = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/blog" }),
+  schema: ({ image }) =>
+    z
+      .object({
+        title: z.string(),
+        description: z.string().max(200),
+        pubDate: z.coerce.date(),
+        updatedDate: z.coerce.date().optional(),
+        tags: z.array(z.string()).default([]),
+        draft: z.boolean().default(false),
+        heroImage: image().optional(),
+        heroImageAlt: z.string().optional(),
+      })
+      .refine((d) => !d.heroImage || d.heroImageAlt, {
+        message: "heroImageAlt is required when heroImage is set",
+        path: ["heroImageAlt"],
+      }),
+});
+
+export const collections = { projects, blog };
