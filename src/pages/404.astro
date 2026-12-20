@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/ui/Button.astro";
+---
+
+<BaseLayout
+  title="Page not found"
+  description="This page dosn't exist."
+  noindex
+>
+  <section class="section">
+    <div class="container container--narrow nf">
+      <p class="label nf__code">404 · Not found</p>
+      <h1>This page doen't exist.</h1>
+      <p class="nf__text">
+        The link might not be old, or the page may have moved.
+      </p>
+      <div class="nf__actions">
+        <Button href="/">Back to home</Button>
+        <Button href="/blog" variant="secondary">
+          Read the blog
+        </Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    text-align: center;
+  }
+  .nf__code {
+    color: var(--color-accent-2);
+    margin-bottom: 1rem;
+  }
+  .nf__text {
+    font-size: 1.125rem;
+    color: var(--color-text-muted);
+    margin-top: 1rem;
+  }
+  .nf__actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+</style>

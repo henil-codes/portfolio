@@ -6,9 +6,36 @@ import Experience from "../components/sections/Experience.astro";
 import Skills from "../components/sections/Skills.astro";
 import About from "../components/sections/About.astro";
 import Contact from "../components/sections/Contact.astro";
+import { SITE, SOCIALS } from "../data/site";
+import { jsonLD } from "../lib/seo";
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE.name,
+  alternateName: "Henil",
+  url: Astro.site?.href,
+  jobTitle: "Full-Stack Developer",
+  email: `mailto:${SITE.email}`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Brampton",
+    addressRegion: "ON",
+    addressCountry: "CA",
+  },
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "Lambton College" },
+    { "@type": "CollegeOrUniversity", name: "Parul University" },
+  ],
+  knowsAbout: ["TypeScript", "React", "Node.js", "PostgreSQL"],
+  sameAs: SOCIALS.filter((s) => s.href.startsWith("https://")).map(
+    (s) => s.href,
+  ),
+};
 ---
 
 <BaseLayout>
+  <script slot="head" type="application/ld+json" set:html={jsonLD(person)} />
   <Hero />
   <Projects />
   <Experience />

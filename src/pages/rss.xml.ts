@@ -1,6 +1,6 @@
 import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
-import { getPublishedPosts } from "../components/lib/blog";
+import { getPublishedPosts } from "../lib/blog";
 import { SITE } from "../data/site";
 
 export async function GET(context: APIContext) {

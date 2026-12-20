@@ -1,7 +1,7 @@
 ---
 import { render } from "astro:content";
 import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
-import { getPublishedPosts, type Post } from "../../components/lib/blog";
+import { getPublishedPosts, type Post } from "../../lib/blog";
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
