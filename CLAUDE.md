@@ -154,7 +154,7 @@ public/          resume.pdf, favicon.svg, og.png, images/
 
 ## Build roadmap
 
-Progress: steps 1–4 ✅ · step 5 partly done (Contact.astro + index wiring pending) · step 6 in progress
+Progress: steps 1–6 ✅ · step 7 in progress
 
 1. Scaffold Astro (TS strict), add integrations (react, mdx, sitemap), fonts, icons.
 2. Tokens + global CSS + BaseLayout + Header/Footer.
@@ -162,6 +162,6 @@ Progress: steps 1–4 ✅ · step 5 partly done (Contact.astro + index wiring pe
 4. Projects collection + featured cards + coursework list.
 5. Experience → Skills → Contact (React island + Web3Forms).
 6. Blog collection, list page, post layout, RSS, Giscus comments (needs public GitHub repo with Discussions enabled + Giscus app installed).
-7. SEO/OG, 404, Lighthouse pass.
+7. SEO/OG (meta fixes, `og.png` 1200×630, JSON-LD `Person` on home + `BlogPosting` on posts via a `head` slot in BaseLayout), "HP" favicon, `404.astro`, Lighthouse pass (production build, mobile).
 8. Deploy to Cloudflare Pages, connect `henilkumar.com` from Namecheap.
 
