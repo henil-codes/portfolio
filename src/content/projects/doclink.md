@@ -1,6 +1,6 @@
 ---
 title: "DocLink"
-pitch: "A doctor appointment system with role-based access and multi-factor authentication."
+pitch: "A doctor appointment system built by a team at Lambton College."
 kind: more
 order: 6
 tech:

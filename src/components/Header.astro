@@ -84,6 +84,11 @@ import { SITE, NAV } from "../data/site";
   }
 
   /* mobile: nav drops to its own scrollable row */
+  @media (max-width: 640px) {
+    .nav {
+      display: none;
+    }
+  }
   @media (max-width: 860px) {
     .logo {
       margin-right: auto;

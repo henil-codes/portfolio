@@ -18,6 +18,6 @@ highlights:
   - "Role-based access control with a custom AuthFilter and bcrypt password hashing."
   - "JUnit 5 + Mockito unit and integration tests run against MySQL."
 team:
-  { size: 4, role: "Developer: Agile sprints with Jira and peer code review" }
+  { size: 5, role: "Built the app end to end; two teammates designed some pages" }
 repo: "https://github.com/henil-codes/MazeBank"
 ---

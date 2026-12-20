@@ -154,7 +154,7 @@ public/          resume.pdf, favicon.svg, og.png, images/
 
 ## Build roadmap
 
-Progress: steps 1–7 ✅ (Lighthouse 100/100/100/100 on / and /blog, mobile) · step 8 next
+Progress: steps 1–7 ✅ (Lighthouse 100/100/100/100 on / and /blog, mobile) · step 8: Pages live at `portfolioo-dp9.pages.dev` (8.1–8.3 ✅); DNS move + Email Routing + custom domain (8.4–8.7) pending
 
 1. Scaffold Astro (TS strict), add integrations (react, mdx, sitemap), fonts, icons.
 2. Tokens + global CSS + BaseLayout + Header/Footer.
