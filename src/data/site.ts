@@ -5,7 +5,7 @@ export const SITE = {
   description:
     "Full-stack developer in Brampton, Ontario, building with TypeScript, React, Node.js, and PostgreSQL.",
   resume: "/resume.pdf",
-  email: "hello@henilkumar.com",
+  email: "contact@henilkumar.com",
 } as const;
 
 export const NAV = [
