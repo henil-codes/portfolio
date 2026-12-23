@@ -33,8 +33,8 @@
 | Contact form | Web3Forms (no backend), React island `ContactForm.tsx` styled with a CSS module. Key in `PUBLIC_WEB3FORMS_KEY`, declared via `astro:env` schema (build fails if missing). Errors are always shown with an email fallback — never fail silently |
 | Blog comments | **Giscus** (GitHub Discussions, category "Blog comments", Announcement format) via `src/components/Comments.astro` in `BlogPostLayout`. Mapping = `specific` with `data-term={slug}` so threads are keyed by slug (stable for the future Postgres import). Site stays fully static |
 | Hosting | **Cloudflare Pages**, auto-deploy from GitHub (`npm run build` → `dist/`). `PUBLIC_WEB3FORMS_KEY` set in Pages env vars |
-| Domain & DNS | `henilkumar.com` registered at Namecheap. Plan (step 8): move nameservers to **Cloudflare** (apex domain on Pages needs a Cloudflare zone). Must recreate existing records there — `bus` CNAME → Vercel (travel-bookings) — and add `www` → redirect to apex |
-| Email | Public address `hello@henilkumar.com` (forwarding, receive-only; replies come from personal Gmail). Today: Namecheap forwarding (MX `eforward*.registrar-servers.com`). **Namecheap forwarding stops working once nameservers move to Cloudflare** → switch to **Cloudflare Email Routing** in the same sitting |
+| Domain & DNS | `henilkumar.com` registered at Namecheap, **DNS on Cloudflare** (done Dec 2026). Apex + `www` are Pages custom domains; `www` → apex via a **Bulk Redirect** (301, path + query preserved). Records that must stay **DNS only**: `bus` CNAME → Vercel (travel-bookings) and its Resend records `send.bus`, `rsend.bus` (CNAME) + `resend._domainkey.bus` (TXT). Cloudflare's import scan missed all of these — check by hand on any DNS change |
+| Email | Public address **`contact@henilkumar.com`** (in `site.ts`) via **Cloudflare Email Routing** → personal Gmail. Receive-only; replies come from Gmail. Only one SPF record allowed at the apex (`include:_spf.mx.cloudflare.net`) |
 | Package manager | npm |
 | Repo | **Public** GitHub repo (required by Giscus; also visible to recruiters). Never commit secrets — use `.env` (gitignored) and host env vars |
 
@@ -42,7 +42,7 @@
 
 **v1 (now)**
 - Single-page home (`/`) with sections in order: **Hero → Projects → Experience → Skills → About → Contact** (projects first for recruiters; About includes the McKesson automation story), plus header nav (anchor links) and footer.
-- **Resume download**: `public/resume.pdf`, linked from Hero and header.
+- **Resume download**: `public/henilkumar_patel_resume.pdf` (path in `site.ts`), linked from Hero and header.
 - **Projects**: 2 featured projects (large cards: Travel Bookings, Wreckfield) + a "More projects" list (team/college projects, compact cards). Driven by the `projects` collection. Final list pending owner's confirmation.
 - **Blog**: `/blog` (list) and `/blog/[slug]` (post) + `/rss.xml`. Home stays one page; the blog is the only multi-page part.
 - SEO basics: `<title>`, meta description, Open Graph image, sitemap, JSON-LD `Person` schema, `404` page.
@@ -128,7 +128,7 @@ src/
   layouts/       BaseLayout.astro, BlogPostLayout.astro
   pages/         index.astro, blog/index.astro, blog/[...slug].astro, rss.xml.ts, 404.astro
   styles/        tokens.css, global.css
-public/          resume.pdf, favicon.svg, og.png, images/
+public/          henilkumar_patel_resume.pdf, favicon.svg, og.png, images/
 ```
 
 ### Collection schemas (intended)
@@ -154,7 +154,7 @@ public/          resume.pdf, favicon.svg, og.png, images/
 
 ## Build roadmap
 
-Progress: steps 1–7 ✅ (Lighthouse 100/100/100/100 on / and /blog, mobile) · step 8: live at henilkumar.com, nameservers on Cloudflare, bus + Resend records verified (8.1–8.5 ✅); Email Routing + www→apex redirect pending
+Progress: **v1 complete** — steps 1–8 ✅ (live at https://henilkumar.com, Lighthouse 100 ×4 on / and /blog). Next: owner rewrites + publishes the first blog post; then items under "Later".
 
 1. Scaffold Astro (TS strict), add integrations (react, mdx, sitemap), fonts, icons.
 2. Tokens + global CSS + BaseLayout + Header/Footer.
@@ -163,5 +163,5 @@ Progress: steps 1–7 ✅ (Lighthouse 100/100/100/100 on / and /blog, mobile) ·
 5. Experience → Skills → Contact (React island + Web3Forms).
 6. Blog collection, list page, post layout, RSS, Giscus comments (needs public GitHub repo with Discussions enabled + Giscus app installed).
 7. SEO/OG (meta fixes, `og.png` 1200×630, JSON-LD `Person` on home + `BlogPosting` on posts via a `head` slot in BaseLayout), "HP" favicon, `404.astro`, Lighthouse pass (production build, mobile).
-8. Deploy to Cloudflare Pages, connect `henilkumar.com` from Namecheap.
+8. Deploy to Cloudflare Pages (a **Pages** project, not a Worker — no deploy command), move DNS to Cloudflare, Email Routing, `www` → apex redirect.
 

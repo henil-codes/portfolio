@@ -59,7 +59,7 @@ src/
   layouts/         BaseLayout, BlogPostLayout
   pages/           routes: /, /blog, /blog/[slug], /rss.xml, 404
   styles/          tokens.css (design tokens), global.css
-public/            resume.pdf, favicon, OG image, static images
+public/            henilkumar_patel_resume.pdf, favicon, OG image, static images
 ```
 
 ## Writing a blog post
@@ -91,8 +91,8 @@ Create `src/content/projects/<slug>.md` with `kind: featured` (large card) or `k
 
 ## Updating site info
 
-Name, navigation, social links and the resume path live in `src/data/site.ts`. To update the resume, replace `public/resume.pdf`.
+Name, navigation, social links and the resume path live in `src/data/site.ts`. To update the resume, replace `public/henilkumar_patel_resume.pdf` (keep the filename, or update `resume` in `site.ts`).
 
 ## Deployment
 
-Pushing to `main` triggers a Cloudflare Pages build (`npm run build`, output `dist/`). The custom domain `henilkumar.com` is registered at Namecheap with DNS on Cloudflare. `hello@henilkumar.com` uses Cloudflare Email Routing. Set `PUBLIC_WEB3FORMS_KEY` in the Pages project's environment variables.
+Pushing to `main` triggers a Cloudflare Pages build (`npm run build`, output `dist/`). The custom domain `henilkumar.com` is registered at Namecheap with DNS on Cloudflare. `www` redirects to the apex via a Cloudflare Bulk Redirect. `contact@henilkumar.com` uses Cloudflare Email Routing. Set `PUBLIC_WEB3FORMS_KEY` in the Pages project's environment variables.
