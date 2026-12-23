@@ -43,14 +43,14 @@ export const JOBS: Job[] = [
   {
     company: "McKesson Canada",
     title: "Porter",
-    type: "On-call contract · Self-initiated automation",
+    type: "Part-time contract · Self-initiated automation",
     start: "Oct 2024",
     end: "Present",
     location: "Mississauga, ON",
     summary:
-      "My job is porter. When I saw my team lead spending days on monthly staff schedules, I automated it on my own initiative.",
+      "My job is porter. When I saw my team lead spending days on staff schedules, I automated it on my own initiative.",
     highlights: [
-      "Built three Power Automate + Office Scripts (TypeScript) flows that cut monthly staff scheduling from days to minutes.",
+      "Built three Power Automate + Office Scripts (TypeScript) flows that cut staff scheduling from days to minutes.",
       "Wrote calendar math that generates the right weekly and weekend tabs for any month, with idempotent cleanup so re-runs never duplicate data.",
       "Event-driven flow routes Microsoft Forms absence submissions to the right tab and cell, highlighting changes for managers.",
       "Fixed Excel file-lock (HTTP 423) errors under simultaneous submissions with concurrency control, and documented the fix for handoff.",
