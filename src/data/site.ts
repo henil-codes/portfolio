@@ -4,7 +4,7 @@ export const SITE = {
   title: "Henilkumar Patel - Software Developer",
   description:
     "Full-stack developer in Brampton, Ontario, building with TypeScript, React, Node.js, and PostgreSQL.",
-  resume: "/resume.pdf",
+  resume: "/henilkumar_patel_resume.pdf",
   email: "contact@henilkumar.com",
 } as const;
 
